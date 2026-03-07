@@ -388,6 +388,7 @@ static inline void ili9488_write_data(uint16_t data)
 }
 #define write_data ili9488_write_data
 
+#if 0
 #include "lvgl/lvgl.h"
 void ili9488_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t * color_p)
 {
@@ -415,6 +416,7 @@ void ili9488_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t 
 #endif
     lv_disp_flush_ready(disp_drv);
 }
+#endif
 /* ########### standlone ######## */
 
 #define BUF_SIZE 64

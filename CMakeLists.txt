@@ -165,9 +165,6 @@ endif()
 
 include_directories(./ include)
 
-# add lvgl library here
-add_subdirectory(lvgl)
-
 # include PIO library here
 add_subdirectory(pio)
 target_compile_definitions(pio_i80 PUBLIC LCD_PIN_RS=${LCD_PIN_RS})
@@ -176,19 +173,11 @@ target_compile_definitions(pio_i80 PUBLIC DEFAULT_PIO_CLK_KHZ=${PERI_CLK_KHZ})
 target_compile_definitions(pio_i80 PUBLIC PIO_USE_DMA=${PIO_USE_DMA})
 target_compile_definitions(pio_i80 PUBLIC I80_BUS_WR_CLK_KHZ=${I80_BUS_WR_CLK_KHZ})
 
-# include factory test library here
-# add_subdirectory(factory)
-
-# lv_conf.h need pico header files e.g. the custom tick
-target_link_libraries(lvgl PRIVATE pico_stdlib)
-
 # user define common source files
 file(GLOB_RECURSE COMMON_SOURCES
     main.c
     ili9488.c
     ft6236.c
-    porting/lv_port_disp_template.c
-    porting/lv_port_indev_template.c
     i2c_tools.c
     backlight.c
 )
@@ -201,8 +190,6 @@ target_link_libraries(${PROJECT_NAME}
     hardware_pwm
     hardware_i2c
     pio_i80
-    # factory_test
-    lvgl lvgl::demos lvgl::examples
 )
 target_include_directories(${PROJECT_NAME} PUBLIC .)
 

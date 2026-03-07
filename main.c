@@ -34,12 +34,6 @@
 #include "hardware/clocks.h"
 #include "hardware/timer.h"
 
-#include "lvgl/lvgl.h"
-#include "lvgl/demos/lv_demos.h"
-#include "lvgl/examples/lv_examples.h"
-#include "porting/lv_port_disp_template.h"
-#include "porting/lv_port_indev_template.h"
-
 #include "backlight.h"
 
 // bool lv_tick_timer_callback(struct repeating_timer *t)
@@ -72,28 +66,7 @@ int main(void)
     stdio_uart_init_full(uart0, 115200, 16, 17);
 
 
-    printf("\n\n\nPICO DM QD3503728 LVGL Porting\n");
-
-    lv_init();
-    lv_port_disp_init();
-    lv_port_indev_init();
-
-    printf("Starting demo\n");
-    lv_demo_widgets();
-    // lv_demo_keypad_encoder();
-    // lv_demo_stress();
-    // lv_demo_music();
-
-    /* measure weighted fps and opa speed */
-    // Before : Avg.146 256 114 186
-    // After  : Avg.177 311 125 216
-    // lv_demo_benchmark();
-
-    /* This is a factory test app */
-    // factory_test();
-
-    // struct repeating_timer timer;
-    // add_repeating_timer_ms(1, lv_tick_timer_callback, NULL, &timer);
+    printf("\n\n\nPICO DM QD3503728 Display Template\n");
 
     sleep_ms(10);
     backlight_driver_init();
@@ -104,7 +77,6 @@ int main(void)
     for (;;) {
         // tight_loop_contents();
         // sleep_ms(200);
-        lv_timer_handler_run_in_period(1);
     }
 
     return 0;

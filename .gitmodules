@@ -1,4 +1,0 @@
-[submodule "lvgl"]
-	path = lvgl
-	url = https://gitee.com/embeddedboys/lvgl.git
-	branch = release/v8.4
