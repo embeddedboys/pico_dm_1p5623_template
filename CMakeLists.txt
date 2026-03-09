@@ -234,7 +234,7 @@ message(WARNING "
     LCD_X       : ${LCD_HOR_RES}
     LCD_Y       : ${LCD_VER_RES}
     LCD rotation: ${LCD_ROTATION}   //0: normal, 1: 90 degree, 2: 180 degree, 3: 270 degree
-    Buffer size : ${DISP_BUF_SIZE} bytes (LVGL Draw Buffer)
+    Buffer size : ${DISP_BUF_SIZE} bytes (GUI Draw Buffer)
 ")
 target_compile_definitions(bs2_default PRIVATE PICO_FLASH_SPI_CLKDIV=${PICO_FLASH_SPI_CLKDIV})
 target_compile_definitions(${PROJECT_NAME} PRIVATE FLASH_CLK_KHZ=${FLASH_CLK_KHZ})
