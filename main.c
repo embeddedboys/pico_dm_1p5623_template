@@ -20,6 +20,7 @@
 // WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <stdio.h>
+#include <string.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -34,6 +35,8 @@
 #include "hardware/clocks.h"
 #include "hardware/timer.h"
 
+#include "ili9488.h"
+#include "ft6236.h"
 #include "backlight.h"
 
 // bool lv_tick_timer_callback(struct repeating_timer *t)
@@ -68,6 +71,11 @@ int main(void)
 
     printf("\n\n\nPICO DM QD3503728 Display Template\n");
 
+    ili9488_driver_init();
+    ft6236_driver_init();
+
+    ili9488_fill(0x0000);
+
     sleep_ms(10);
     backlight_driver_init();
     backlight_set_level(100);
@@ -75,6 +83,18 @@ int main(void)
 
     printf("going to loop, %lld\n", time_us_64() / 1000);
     for (;;) {
+#define CUBE_X_SIZE (LCD_HOR_RES / 3 * 2)
+#define CUBE_Y_SIZE (LCD_VER_RES / 3 * 2)
+        static uint16_t video_memory[CUBE_X_SIZE * CUBE_Y_SIZE] = {0};
+        memset(video_memory, (rand() % 255), sizeof(video_memory));
+        ili9488_video_flush(LCD_HOR_RES / 2 - (CUBE_X_SIZE / 2),
+                            LCD_VER_RES / 2 - (CUBE_Y_SIZE / 2),
+                            LCD_HOR_RES / 2 + (CUBE_X_SIZE / 2) - 1,
+                            LCD_VER_RES / 2 + (CUBE_Y_SIZE / 2) - 1, video_memory,
+                            sizeof(video_memory));
+
+        if (ft6236_is_pressed())
+            printf("pressed at (%d, %d)\n", ft6236_read_x(), ft6236_read_y());
         // tight_loop_contents();
         // sleep_ms(200);
     }
