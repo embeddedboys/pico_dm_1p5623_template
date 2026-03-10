@@ -39,14 +39,6 @@
 #include "ft6236.h"
 #include "backlight.h"
 
-// bool lv_tick_timer_callback(struct repeating_timer *t)
-// {
-//     lv_timer_handler();
-//     return true;
-// }
-
-// extern int factory_test(void);
-
 int main(void)
 {
 	/* NOTE: DO NOT MODIFY THIS BLOCK */
