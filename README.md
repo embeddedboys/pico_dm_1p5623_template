@@ -63,12 +63,29 @@ if (ft6236_is_pressed())
 | GP2/DB2 | 3V3_EN |
 | ... | ... |
 
-GP0 ~ GP15 -> ILI9488 16 DB0-DB15 pins
-GP18 -> ILI9488 CS (Chip select)
-GP19 -> ILI9488 WR (write signal)
-GP20 -> ILI9488 RS (Register select, Active Low, 0: cmd, 1: data)
-GP22 -> ILI9488 Reset (Active Low)
-GP28 -> IlI9488 Backlight (Active High)
+#### ILI9488 Display pins
+
+- GP0 ~ GP15 -> ILI9488 DB0-DB15 16 pins
+
+- GP18 -> ILI9488 CS (Chip select)
+
+- GP19 -> ILI9488 WR (write signal)
+
+- GP20 -> ILI9488 RS (Register select, Active Low, 0: cmd, 1: data)
+
+- GP22 -> ILI9488 Reset (Active Low)
+
+- GP28 -> IlI9488 Backlight (Active High)
+
+#### FT6236 Touch pins
+
+- GP18 -> FT6236 Reset (Active Low)
+  
+- GP21 -> FT6236 IRQ (Active Low, 100Hz sample rate)
+  
+- GP26 -> FT6236 SDA (I2C1_SDA)
+  
+- GP27 -> FT6236 SCL (I2C1_SCL)
 
 ![dm-qd3503728-0](assets/dm-qd3503728-0.jpg)
 ![dm-qd3503728-1](assets/dm-qd3503728-1.jpg)
