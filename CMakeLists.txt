@@ -1,4 +1,4 @@
-# Copyright (c) 2024 embeddedboys developers
+# Copyright (c) 2026 embeddedboys developers
 
 # Permission is hereby granted, free of charge, to any person obtaining
 # a copy of this software and associated documentation files (the
@@ -31,7 +31,7 @@ include(pico_sdk_import.cmake)
 include(pico_extras_import_optional.cmake)
 
 # set the project name
-project(pico_dm_qd3503728 C CXX ASM)
+project(pico_dm_1p5623_template C CXX ASM)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
@@ -46,7 +46,7 @@ endif()
 
 # If you want debug output from USB (pass -DPICO_STDIO_USB=1) this ensures you don't lose any debug output while USB is set up
 if (NOT DEFINED PICO_STDIO_USB_CONNECT_WAIT_TIMEOUT_MS)
-    set(PICO_STDIO_USB_CONNECT_WAIT_TIMEOUT_MS 3000)
+    set(PICO_STDIO_USB_CONNECT_WAIT_TIMEOUT_MS 1000)
 endif()
 
 # initialize the Raspberry Pi Pico SDK
@@ -132,6 +132,7 @@ set(LCD_PIN_DB_COUNT 16) # 8080 LCD data bus pin count
 set(LCD_PIN_CS  18)  # 8080 LCD chip select pin
 set(LCD_PIN_WR  19)  # 8080 LCD write pin
 set(LCD_PIN_RS  20)  # 8080 LCD register select pin
+set(LCD_PIN_RD  21)  # 8080 LCD read pin
 set(LCD_PIN_RST 22)  # 8080 LCD reset pin
 set(LCD_PIN_BL  28)  # 8080 LCD backlight pin
 set(LCD_HOR_RES 480)
@@ -139,9 +140,9 @@ set(LCD_VER_RES 320)
 set(DISP_OVER_PIO 1) # 1: PIO, 0: GPIO
 set(PIO_USE_DMA   1)   # 1: use DMA, 0: not use DMA
 if(OVERCLOCK_ENABLED)
-    set(I80_BUS_WR_CLK_KHZ 58000)
+    set(I80_BUS_WR_CLK_KHZ 18000)
 else()
-    set(I80_BUS_WR_CLK_KHZ 50000)
+    set(I80_BUS_WR_CLK_KHZ 18000)
 endif()
 
 # Rotation configuration
@@ -176,9 +177,7 @@ target_compile_definitions(pio_i80 PUBLIC I80_BUS_WR_CLK_KHZ=${I80_BUS_WR_CLK_KH
 # user define common source files
 file(GLOB_RECURSE COMMON_SOURCES
     main.c
-    ili9488.c
-    ft6236.c
-    i2c_tools.c
+    panel.c
     backlight.c
 )
 
@@ -201,6 +200,7 @@ target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_PIN_DB_COUNT=${LCD_PIN_DB_
 target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_PIN_CS=${LCD_PIN_CS})
 target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_PIN_WR=${LCD_PIN_WR})
 target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_PIN_RS=${LCD_PIN_RS})
+target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_PIN_RD=${LCD_PIN_RD})
 target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_PIN_RST=${LCD_PIN_RST})
 target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_PIN_BL=${LCD_PIN_BL})
 target_compile_definitions(${PROJECT_NAME} PUBLIC LCD_ROTATION=${LCD_ROTATION})
@@ -239,7 +239,7 @@ message(WARNING "
 target_compile_definitions(bs2_default PRIVATE PICO_FLASH_SPI_CLKDIV=${PICO_FLASH_SPI_CLKDIV})
 target_compile_definitions(${PROJECT_NAME} PRIVATE FLASH_CLK_KHZ=${FLASH_CLK_KHZ})
 
-pico_enable_stdio_usb(${PROJECT_NAME} 0)    # 0: disable, 1: enable
+pico_enable_stdio_usb(${PROJECT_NAME} 1)    # 0: disable, 1: enable
 pico_enable_stdio_uart(${PROJECT_NAME} 1)   # 0: disable, 1: enable
 
 pico_add_extra_outputs(${PROJECT_NAME}) # uf2 and more files

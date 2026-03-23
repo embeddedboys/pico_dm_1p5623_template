@@ -19,13 +19,13 @@
 // OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 // WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-#ifndef __ILI9488_H
-#define __ILI9488_H
+#ifndef __PANEL_H
+#define __PANEL_H
 
 #include <stdint.h>
 
-#define ILI9488_X_RES LCD_HOR_RES
-#define ILI9488_Y_RES LCD_VER_RES
+#define PANEL_X_RES LCD_HOR_RES
+#define PANEL_Y_RES LCD_VER_RES
 
 enum {
 	LCD_ROTATE_0,
@@ -41,10 +41,11 @@ enum {
 #define ML	BIT(4)
 #define BGR	BIT(3)
 #define MH	BIT(2)
-/* Bit 0,1 is reserved */
+#define FH	BIT(1)
+#define FV	BIT(0)
 
-extern int ili9488_driver_init();
-extern void ili9488_fill(uint16_t color);
-extern void ili9488_video_flush(int xs, int ys, int xe, int ye, void *vmem16,
-				uint32_t len);
+extern int panel_driver_init();
+extern void panel_fill(uint16_t color);
+extern void panel_video_flush(int xs, int ys, int xe, int ye, void *vmem16,
+			      uint32_t len);
 #endif

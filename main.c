@@ -1,4 +1,4 @@
-// Copyright (c) 2024 embeddedboys developers
+// Copyright (c) 2026 embeddedboys developers
 
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -29,14 +29,14 @@
 #include "pico/stdio.h"
 #include "pico/stdlib.h"
 #include "pico/stdio_uart.h"
+#include "pico/stdio_usb.h"
 
 #include "hardware/pll.h"
 #include "hardware/vreg.h"
 #include "hardware/clocks.h"
 #include "hardware/timer.h"
 
-#include "ili9488.h"
-#include "ft6236.h"
+#include "panel.h"
 #include "backlight.h"
 
 int main(void)
@@ -56,13 +56,13 @@ int main(void)
 	clock_configure(clk_peri, 0, CLOCKS_CLK_PERI_CTRL_AUXSRC_VALUE_CLK_SYS,
 			CPU_SPEED_MHZ * MHZ, CPU_SPEED_MHZ * MHZ);
 	stdio_uart_init_full(uart0, 115200, 16, 17);
+	stdio_usb_init();
 
-	printf("\n\n\nPICO DM QD3503728 Display Template\n");
+	printf("\n\n\nPICO DM 1P5623 Display Template\n");
 
-	ili9488_driver_init();
-	ft6236_driver_init();
+	panel_driver_init();
 
-	ili9488_fill(0x0000);
+	panel_fill(0x0000);
 
 	sleep_ms(10);
 	backlight_driver_init();
@@ -75,15 +75,12 @@ int main(void)
 #define CUBE_Y_SIZE (LCD_VER_RES / 3 * 2)
 		static uint16_t video_memory[CUBE_X_SIZE * CUBE_Y_SIZE] = { 0 };
 		memset(video_memory, (rand() % 255), sizeof(video_memory));
-		ili9488_video_flush(LCD_HOR_RES / 2 - (CUBE_X_SIZE / 2),
-				    LCD_VER_RES / 2 - (CUBE_Y_SIZE / 2),
-				    LCD_HOR_RES / 2 + (CUBE_X_SIZE / 2) - 1,
-				    LCD_VER_RES / 2 + (CUBE_Y_SIZE / 2) - 1,
-				    video_memory, sizeof(video_memory));
+		panel_video_flush(LCD_HOR_RES / 2 - (CUBE_X_SIZE / 2),
+				  LCD_VER_RES / 2 - (CUBE_Y_SIZE / 2),
+				  LCD_HOR_RES / 2 + (CUBE_X_SIZE / 2) - 1,
+				  LCD_VER_RES / 2 + (CUBE_Y_SIZE / 2) - 1,
+				  video_memory, sizeof(video_memory));
 
-		if (ft6236_is_pressed())
-			printf("pressed at (%d, %d)\n", ft6236_read_x(),
-			       ft6236_read_y());
 		// tight_loop_contents();
 		// sleep_ms(200);
 	}
